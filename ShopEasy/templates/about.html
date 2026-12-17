@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}About ShopEasy{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="story-panel reveal">
+        <p class="eyebrow" style="color:#E3EADF">Our story</p>
+        <h1>Better choices for everyday living.</h1>
+        <p>ShopEasy brings together useful, beautiful and reliably priced essentials. We believe a better shopping experience should feel simple, welcoming and transparent.</p>
+        <a class="btn accent" href="{{ url_for('home') }}">Explore the collection</a>
+    </div>
+    <div class="testimonial-grid reveal" style="margin-top:24px">
+        <article class="testimonial"><h2>Carefully selected</h2><p>Everyday products chosen for comfort, quality and lasting usefulness.</p></article>
+        <article class="testimonial"><h2>Clear pricing</h2><p>No hidden surprises. Delivery, discounts and order totals stay easy to understand.</p></article>
+        <article class="testimonial"><h2>Human support</h2><p>A friendly support experience for orders, returns and everyday questions.</p></article>
+    </div>
+</section>
+{% endblock %}

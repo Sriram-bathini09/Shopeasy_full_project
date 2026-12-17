@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Manage Orders | ShopEasy{% endblock %}
+{% block content %}
+<section class="section"><div class="section-heading"><div><p class="eyebrow">ADMIN</p><h1>Manage orders</h1></div><a href="{{ url_for('admin_dashboard') }}">← Dashboard</a></div>
+<form class="search-form" method="get"><input name="search" value="{{ search }}" placeholder="Search order ID, customer or email"><button class="btn small">Search</button></form>
+<div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Email</th><th>Total</th><th>Date</th><th>Status</th><th>Update</th></tr></thead><tbody>
+{% for o in orders %}<tr><td>#{{ o.id }}</td><td>{{ o.customer }}</td><td>{{ o.email }}</td><td>₹{{ "%.2f"|format(o.total) }}</td><td>{{ o.order_date }}</td><td>{{ o.status }}</td><td>
+<form method="post" action="{{ url_for('update_order_status', order_id=o.id) }}" class="status-form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><select name="status">
+{% for s in ["Pending","Processing","Shipped","Delivered","Cancelled"] %}<option value="{{ s }}" {% if o.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+</select><button class="btn tiny">Save</button></form></td></tr>
+{% else %}<tr><td colspan="7">No orders found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

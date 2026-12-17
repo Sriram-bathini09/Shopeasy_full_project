@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Checkout | ShopEasy{% endblock %}
+{% block content %}
+<section class="section reveal"><div class="section-heading"><div><p class="eyebrow">Almost there</p><h1>Checkout</h1></div></div>
+<div class="cart-layout"><div class="panel"><form id="checkout-form" class="form">
+<div class="form-grid"><label>Full name<input name="customer" required value="{{ session.get('user_name','') }}"></label><label>Email<input type="email" name="email" required value="{{ user.email if user else '' }}"></label></div>
+<label>Phone number<input name="phone" required pattern="[0-9+ -]{8,15}"></label>
+<label>Delivery address<textarea name="address" required rows="4"></textarea></label>
+<label>Payment method<select name="payment"><option>Cash on Delivery</option><option>UPI (demo selection only)</option></select></label>
+<button class="btn full" type="submit">Place secure order</button><p id="checkout-message" class="message"></p>
+</form></div><aside class="panel cart-summary"><h2>Order summary</h2><div class="cart-total"><span>Items subtotal</span><strong id="checkout-subtotal">₹0.00</strong></div><div class="cart-total"><span>Delivery</span><strong id="checkout-delivery">₹50.00</strong></div><div class="cart-total grand"><span>Total</span><strong id="checkout-total">₹0.00</strong></div></aside></div></section>
+{% endblock %}

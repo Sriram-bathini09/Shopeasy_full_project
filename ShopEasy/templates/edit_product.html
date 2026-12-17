@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Edit Product | ShopEasy{% endblock %}
+{% block content %}
+<section class="section narrow"><h1>Edit product</h1><div class="panel"><form method="post" class="form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Name<input name="name" value="{{ product.name }}" required></label>
+<label>Price<input type="number" name="price" min="0" step="0.01" value="{{ product.price }}" required></label>
+<label>Category<input name="category" value="{{ product.category or '' }}"></label>
+<label>Description<textarea name="description">{{ product.description or '' }}</textarea></label>
+<label>Original price<input type="number" name="original_price" min="0" step="0.01" value="{{ product.original_price or '' }}"></label>
+<label>Image URL<input type="url" name="image" value="{{ product.image or '' }}" placeholder="https://..."></label>
+<button class="btn full">Save changes</button></form></div></section>
+{% endblock %}

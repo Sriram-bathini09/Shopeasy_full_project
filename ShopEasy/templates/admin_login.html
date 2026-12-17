@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}Admin login | ShopEasy{% endblock %}
+{% block content %}
+<section class="auth-shell reveal">
+    <div class="auth-art" style="background:linear-gradient(160deg,rgba(83,109,87,.15),rgba(83,109,87,.75)),url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=85') center/cover"><p class="eyebrow" style="color:#fff">Store operations</p><h2>Manage the ShopEasy experience.</h2></div>
+    <div class="auth-form"><p class="eyebrow">Administrator</p><h1>Admin sign in</h1><form method="post" class="form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Username<input name="username" required></label><label>Password<input type="password" name="password" required></label><button class="btn full" type="submit">Open dashboard</button></form><p class="muted center">Demo: admin / Admin@123</p></div>
+</section>
+{% endblock %}

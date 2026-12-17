@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard | ShopEasy{% endblock %}
+{% block content %}
+<section class="section reveal"><div class="section-heading"><div><p class="eyebrow">STORE MANAGEMENT</p><h1>Admin dashboard</h1></div><a class="btn secondary" href="{{ url_for('admin_logout') }}">Sign out</a></div>
+<div class="stats-grid">
+<div class="stat-card"><span>Total products</span><strong>{{ stats.total_products }}</strong></div>
+<div class="stat-card"><span>Total customers</span><strong>{{ stats.total_customers }}</strong></div>
+<div class="stat-card"><span>Total orders</span><strong>{{ stats.total_orders }}</strong></div>
+<div class="stat-card"><span>Revenue</span><strong>₹{{ "%.2f"|format(stats.total_revenue) }}</strong></div>
+</div>
+<div class="admin-links"><a class="btn" href="{{ url_for('manage_products') }}">Manage products</a><a class="btn" href="{{ url_for('manage_customers') }}">Manage customers</a><a class="btn" href="{{ url_for('manage_orders') }}">Manage orders</a></div>
+<div class="chart-grid">
+    <div class="panel chart-panel"><h2>Orders by status</h2>
+        {% set status_max = (status_counts|map(attribute='count')|max) if status_counts else 1 %}
+        {% for row in status_counts %}
+        <div class="chart-row"><span>{{ row.status or 'Unknown' }}</span><div class="bar-track"><div class="bar-fill" style="width: {{ (row.count * 100 / status_max)|round }}%"></div></div><strong>{{ row.count }}</strong></div>
+        {% endfor %}
+    </div>
+    <div class="panel chart-panel"><h2>Products by category</h2>
+        {% set category_max = (category_counts|map(attribute='count')|max) if category_counts else 1 %}
+        {% for row in category_counts %}
+        <div class="chart-row"><span>{{ row.category }}</span><div class="bar-track"><div class="bar-fill secondary" style="width: {{ (row.count * 100 / category_max)|round }}%"></div></div><strong>{{ row.count }}</strong></div>
+        {% endfor %}
+    </div>
+</div>
+<h2>Recent orders</h2><div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>
+{% for order in recent_orders %}<tr><td>#{{ order.id }}</td><td>{{ order.customer }}</td><td>₹{{ "%.2f"|format(order.total) }}</td><td>{{ order.status }}</td></tr>{% else %}<tr><td colspan="4">No orders yet.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

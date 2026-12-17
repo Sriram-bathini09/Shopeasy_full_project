@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}My Orders | ShopEasy{% endblock %}
+{% block content %}
+<section class="section reveal"><p class="eyebrow">ORDER HISTORY</p><h1>My orders</h1>
+{% for order in orders %}
+<div class="panel order-card"><div class="order-top"><strong>Order #{{ order.id }}</strong><span class="badge">{{ order.status }}</span></div>
+<p class="muted">{{ order.order_date }} · Total ₹{{ "%.2f"|format(order.total) }}</p>
+<ul>{% for item in order.items %}<li>{{ item.name }} × {{ item.quantity }} — ₹{{ "%.2f"|format(item.price * item.quantity) }}</li>{% endfor %}</ul>
+</div>
+{% else %}<div class="panel">You haven't placed any orders yet.</div>{% endfor %}
+</section>
+{% endblock %}

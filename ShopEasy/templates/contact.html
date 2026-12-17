@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Contact Us | ShopEasy{% endblock %}
+{% block content %}
+<section class="section">
+    <div class="section-heading reveal"><div><p class="eyebrow">We’re here to help</p><h1>Contact ShopEasy</h1></div></div>
+    <div class="contact-grid reveal">
+        <div>
+            <div class="contact-card"><h3>Email</h3><p>hello@shopeasy.demo</p></div>
+            <div class="contact-card"><h3>Support hours</h3><p>Monday–Saturday, 9:00 am–6:00 pm</p></div>
+            <div class="contact-card"><h3>Delivery</h3><p>Free above ₹999 · Standard delivery ₹50</p></div>
+        </div>
+        <div class="panel"><form method="post" class="form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <div class="form-grid"><label>Your name<input name="name" minlength="2" required></label><label>Email address<input type="email" name="email" required></label></div>
+            <label>How can we help?<textarea name="message" minlength="10" rows="6" required></textarea></label>
+            <button class="btn" type="submit">Send message</button>
+        </form></div>
+    </div>
+</section>
+{% endblock %}

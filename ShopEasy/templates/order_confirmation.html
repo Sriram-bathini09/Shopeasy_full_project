@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed | ShopEasy{% endblock %}
+{% block content %}
+<section class="section narrow confirmation reveal">
+    <div class="confirmation-icon">✓</div>
+    <p class="eyebrow">ORDER CONFIRMED</p>
+    <h1>Thank you, {{ order.customer }}!</h1>
+    <p class="muted">Your order <strong>#{{ order.id }}</strong> has been placed successfully.</p>
+    <div class="panel">
+        <div class="order-top"><strong>Order summary</strong><span class="badge">{{ order.status }}</span></div>
+        <ul>{% for item in order.items %}<li>{{ item.name }} × {{ item.quantity }} — ₹{{ "%.2f"|format(item.price * item.quantity) }}</li>{% endfor %}</ul>
+        <div class="cart-total"><span>Total paid / payable</span><strong>₹{{ "%.2f"|format(order.total) }}</strong></div>
+        <p class="muted">Payment: {{ order.payment }}<br>Delivery to: {{ order.address }}</p>
+    </div>
+    <a class="btn" href="{{ url_for('my_orders') }}">View my orders</a>
+</section>
+{% endblock %}

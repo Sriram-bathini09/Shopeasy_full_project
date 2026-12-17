@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#536D57">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>{% block title %}ShopEasy{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="scroll-progress" id="scroll-progress"></div>
+<div class="announcement"><span>Free delivery above ₹999</span><span>Easy 7-day returns</span><span>Secure checkout</span></div>
+<header class="navbar" id="navbar">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="ShopEasy home"><span class="brand-mark">S</span><span>Shop<span class="brand-accent">Easy</span></span></a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="nav-links" id="nav-links">
+        {% if session.get('admin_id') %}
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('manage_products') }}">Products</a>
+            <a href="{{ url_for('manage_customers') }}">Customers</a>
+            <a href="{{ url_for('manage_orders') }}">Orders</a>
+        {% else %}
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('home') }}#categories">Categories</a>
+            <a href="{{ url_for('home') }}#products">Products</a>
+            <a href="{{ url_for('home') }}#offers">Offers</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        {% endif %}
+    </nav>
+    <div class="nav-actions">
+        <button class="nav-icon search-toggle" id="search-toggle" aria-label="Search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg>
+        </button>
+        {% if session.get('admin_id') %}
+            <a class="nav-icon" href="{{ url_for('admin_logout') }}" aria-label="Admin logout">↪</a>
+        {% else %}
+            {% if session.get('user_id') %}
+                <a class="nav-icon" href="{{ url_for('profile') }}" aria-label="My profile">◎</a>
+            {% else %}
+                <a class="nav-icon" href="{{ url_for('login') }}" aria-label="Login">◎</a>
+            {% endif %}
+            <a class="nav-icon wishlist-nav" href="{{ url_for('profile') if session.get('user_id') else url_for('login') }}" aria-label="Wishlist">♡</a>
+            <a class="nav-icon cart-nav" href="{{ url_for('cart') }}" aria-label="Shopping cart">
+                <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2h9.8l2-7.2H6"></path><circle cx="9" cy="19" r="1"></circle><circle cx="17" cy="19" r="1"></circle></svg>
+                <span class="cart-count" id="cart-count">0</span>
+            </a>
+        {% endif %}
+    </div>
+</header>
+<div class="nav-search" id="nav-search">
+    <form action="{{ url_for('home') }}" method="get">
+        <input type="search" name="search" placeholder="Search for products, categories..." value="{{ search|default('') }}" aria-label="Search ShopEasy">
+        <button type="submit">Search</button>
+    </form>
+</div>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-wrap">
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+<main class="page" id="main-content">{% block content %}{% endblock %}</main>
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div><a class="brand footer-brand" href="{{ url_for('home') }}"><span class="brand-mark">S</span><span>Shop<span class="brand-accent">Easy</span></span></a><p>Thoughtful essentials for everyday living, selected with care.</p></div>
+        <div><h3>Shop</h3><a href="{{ url_for('home') }}#products">New arrivals</a><a href="{{ url_for('home') }}#trending">Trending</a><a href="{{ url_for('home') }}#offers">Special offers</a></div>
+        <div><h3>Help</h3><a href="{{ url_for('cart') }}">My cart</a><a href="{{ url_for('my_orders') if session.get('user_id') else url_for('login') }}">Track orders</a><a href="{{ url_for('contact') }}">Contact us</a></div>
+        <div><h3>Connect</h3><a href="{{ url_for('about') }}">Our story</a><a href="mailto:hello@shopeasy.demo">Email support</a><span>Mon–Sat · 9am–6pm</span></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 ShopEasy</span><span>Designed for better everyday shopping</span></div>
+</footer>
+<button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+<div class="quick-view-modal" id="quick-view-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="quick-view-card" role="dialog" aria-modal="true" aria-labelledby="quick-title">
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+        <div class="quick-view-image"><img id="quick-image" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt=""></div>
+        <div class="quick-view-copy"><p class="eyebrow" id="quick-category"></p><h2 id="quick-title"></h2><div class="rating">★★★★★ <span id="quick-rating">4.8</span></div><strong id="quick-price"></strong><p id="quick-description"></p><button class="btn full quick-add" id="quick-add">Add to cart</button></div>
+    </div>
+</div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

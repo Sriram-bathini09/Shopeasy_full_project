@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Create account | ShopEasy{% endblock %}
+{% block content %}
+<section class="auth-shell reveal">
+    <div class="auth-art"><p class="eyebrow" style="color:#fff">Join ShopEasy</p><h2>Good finds start here.</h2></div>
+    <div class="auth-form"><p class="eyebrow">New account</p><h1>Create account</h1>
+        <form method="post" class="form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><label>Full name<input name="name" minlength="2" required></label><label>Email address<input type="email" name="email" required></label><label>Password<input type="password" name="password" minlength="6" required></label><button class="btn full" type="submit">Create account</button></form>
+        <p class="muted center">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}My Profile | ShopEasy{% endblock %}
+{% block content %}
+<section class="section reveal">
+    <div class="section-heading"><div><p class="eyebrow">MY ACCOUNT</p><h1>Profile</h1></div></div>
+    <div class="profile-grid"><aside class="panel profile-card"><div class="profile-avatar">{{ user.name[0]|upper }}</div><h2>{{ user.name }}</h2><p class="muted">{{ user.email }}</p><div class="profile-menu"><a href="{{ url_for('profile') }}">Profile settings</a><a href="{{ url_for('my_orders') }}">My orders</a><a href="{{ url_for('logout') }}">Sign out</a></div></aside>
+    <div><div class="panel">
+        <form method="post" class="form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label>Full name<input name="name" value="{{ user.name }}" minlength="2" required></label>
+            <label>Email address<input type="email" name="email" value="{{ user.email }}" required></label>
+            <label>New password <span class="muted">(leave blank to keep it unchanged)</span><input type="password" name="password" minlength="6"></label>
+            <button class="btn full">Save profile</button>
+        </form>
+    </div>
+    <div class="panel"><h2>My wishlist</h2><div id="wishlist-list" class="wishlist-list"></div></div>
+    </div></div>
+</section>
+{% endblock %}

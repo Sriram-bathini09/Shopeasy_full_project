@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Manage Products | ShopEasy{% endblock %}
+{% block content %}
+<section class="section"><div class="section-heading"><div><p class="eyebrow">ADMIN</p><h1>Manage products</h1></div><a href="{{ url_for('admin_dashboard') }}">← Dashboard</a></div>
+<div class="panel"><h2>Add a product</h2><form method="post" class="form grid-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<label>Product name<input name="name" required></label><label>Price (₹)<input type="number" name="price" min="0" step="0.01" required></label>
+<label>Category<input name="category"></label><label>Description<input name="description"></label><div class="form-grid"><label>Original price<input type="number" name="original_price" min="0" step="0.01"></label><label>Image URL<input type="url" name="image" placeholder="https://..."></label></div><button class="btn">Add product</button>
+</form></div>
+<form class="search-form" method="get"><input name="search" placeholder="Search name or category" value="{{ search }}"><button class="btn small">Search</button></form>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Actions</th></tr></thead><tbody>
+{% for p in products %}<tr><td>{{ p.id }}</td><td>{{ p.name }}</td><td>{{ p.category }}</td><td>₹{{ "%.2f"|format(p.price) }}</td><td><a href="{{ url_for('edit_product', product_id=p.id) }}">Edit</a>
+<form class="inline" method="post" action="{{ url_for('delete_product', product_id=p.id) }}" onsubmit="return confirm('Delete this product?')"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="link-danger">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="5">No products found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}ShopEasy | Everyday, elevated{% endblock %}
+{% block content %}
+<section class="hero reveal">
+    <div class="hero-copy">
+        <p class="eyebrow">The everyday edit · 2026</p>
+        <h1>Things you’ll <span>love</span> every day.</h1>
+        <p>Considered essentials for your wardrobe, workspace and everyday adventures.</p>
+        <div class="hero-actions"><a class="btn" href="#products">Shop the collection</a><a class="btn secondary" href="#categories">Explore categories</a></div>
+        <div class="hero-proof"><div><strong>4.8/5</strong><span>Customer rating</span></div><div><strong>24hr</strong><span>Fast dispatch</span></div><div><strong>7 days</strong><span>Easy returns</span></div></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+        <div class="floating-chip">Most loved</div>
+        {% set hero_product = products[0] if products else none %}
+        <div class="hero-product"><img src="{{ hero_product.image if hero_product and hero_product.image else 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=85' }}" alt="Featured ShopEasy collection"></div>
+    </div>
+</section>
+
+<section class="section reveal" id="categories">
+    <div class="section-heading"><div><p class="eyebrow">Shop by mood</p><h2>Popular categories</h2></div><a class="text-link" href="#products">View all</a></div>
+    <div class="category-strip">
+        <a class="category-card" href="{{ url_for('home', category='Clothing') }}"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=85" alt="Clothing"><div><h3>Clothing</h3><span>Everyday style</span></div></a>
+        <a class="category-card" href="{{ url_for('home', category='Footwear') }}"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=700&q=85" alt="Footwear"><div><h3>Footwear</h3><span>Made to move</span></div></a>
+        <a class="category-card" href="{{ url_for('home', category='Accessories') }}"><img src="https://images.unsplash.com/photo-1523779917675-b6ed3a42a561?auto=format&fit=crop&w=700&q=85" alt="Accessories"><div><h3>Accessories</h3><span>Finishing touches</span></div></a>
+        <a class="category-card" href="{{ url_for('home', category='Electronics') }}"><img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=700&q=85" alt="Electronics"><div><h3>Electronics</h3><span>Smart living</span></div></a>
+    </div>
+</section>
+
+<section class="section reveal" id="trending">
+    <div class="section-heading"><div><p class="eyebrow">People are choosing</p><h2>Trending now</h2></div>
+        <form class="search-form" method="get"><input name="search" placeholder="Search the collection" value="{{ search }}" aria-label="Search products">{% if selected_category %}<input type="hidden" name="category" value="{{ selected_category }}">{% endif %}<button class="btn small">Search</button></form>
+    </div>
+    <div class="category-filters" aria-label="Product category filters"><a class="filter-chip {% if not selected_category %}active{% endif %}" href="{{ url_for('home', search=search) }}">All</a>{% for category in categories %}<a class="filter-chip {% if selected_category == category.category %}active{% endif %}" href="{{ url_for('home', search=search, category=category.category) }}">{{ category.category }}</a>{% endfor %}</div>
+    <div class="product-grid stagger" id="products">
+    {% for product in products %}
+        {% set original = product.original_price or (product.price * 1.25) %}
+        {% set discount = ((original - product.price) * 100 / original)|round|int %}
+        <article class="product-card reveal-card" data-name="{{ product.name|lower }}" data-category="{{ product.category|lower }}">
+            <div class="product-media">
+                {% if product.image %}<img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">{% else %}<div class="skeleton"></div>{% endif %}
+                {% if discount > 0 %}<span class="discount-badge">-{{ discount }}%</span>{% endif %}
+                <button type="button" class="wishlist-btn" data-id="{{ product.id }}" aria-label="Add {{ product.name }} to wishlist">♡</button>
+                <button type="button" class="quick-view" data-id="{{ product.id }}" data-name="{{ product.name }}" data-category="{{ product.category }}" data-price="{{ product.price }}" data-description="{{ product.description or '' }}" data-image="{{ product.image or '' }}" data-rating="{{ product.rating or 4.8 }}">Quick view</button>
+            </div>
+            <div class="product-info"><p class="category">{{ product.category }}</p><h3><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3><div class="rating">★★★★★ <span>{{ "%.1f"|format(product.rating or 4.8) }}</span></div><div class="price-line"><strong>₹{{ "%.0f"|format(product.price) }}</strong>{% if original > product.price %}<del>₹{{ "%.0f"|format(original) }}</del>{% endif %}</div><button class="btn small card-add add-cart" data-id="{{ product.id }}" data-name="{{ product.name }}" data-price="{{ product.price }}">Add to cart</button></div>
+        </article>
+    {% else %}<div class="panel">No products found. Try another search or category.</div>{% endfor %}
+    </div>
+</section>
+
+<section class="offers-grid reveal" id="offers">
+    <article class="offer-main"><div><p class="eyebrow" style="color:#DCE8DA">Limited-time edit</p><h2>Fresh looks.<br>Feel-good prices.</h2><p>Save on everyday favourites selected for the season.</p><a class="btn accent" href="#products">Shop offers</a></div></article>
+    <article class="offer-side"><p class="eyebrow">Weekend special</p><h2>Extra 20% off</h2><strong>WEEK20</strong><p class="muted">Use at checkout on selected everyday favourites.</p></article>
+</section>
+
+<section class="section reveal">
+    <div class="section-heading"><div><p class="eyebrow">Just landed</p><h2>New arrivals</h2></div><a class="text-link" href="#products">Shop all</a></div>
+    <div class="product-grid">
+    {% for product in (products|reverse|list)[:4] %}
+        <article class="product-card"><div class="product-media">{% if product.image %}<img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">{% endif %}<button type="button" class="wishlist-btn" data-id="{{ product.id }}">♡</button></div><div class="product-info"><p class="category">{{ product.category }}</p><h3><a href="{{ url_for('product_detail', product_id=product.id) }}">{{ product.name }}</a></h3><div class="price-line"><strong>₹{{ "%.0f"|format(product.price) }}</strong></div><button class="btn small card-add add-cart" data-id="{{ product.id }}" data-name="{{ product.name }}" data-price="{{ product.price }}">Add to cart</button></div></article>
+    {% else %}<p>No new arrivals yet.</p>{% endfor %}
+    </div>
+</section>
+
+<section class="section reveal">
+    <div class="section-heading"><div><p class="eyebrow">From our community</p><h2>Loved in real life</h2></div></div>
+    <div class="testimonial-grid">
+        <article class="testimonial"><div class="rating">★★★★★</div><p>“The whole experience feels thoughtful—from the product selection to the delivery updates.”</p><div class="reviewer"><div class="reviewer-avatar">AM</div><div><strong>Ananya M.</strong><span>Verified buyer</span></div></div></article>
+        <article class="testimonial"><div class="rating">★★★★★</div><p>“Clean, easy to browse, and the quality was exactly as shown. ShopEasy is now my first stop.”</p><div class="reviewer"><div class="reviewer-avatar">RK</div><div><strong>Rohan K.</strong><span>Verified buyer</span></div></div></article>
+        <article class="testimonial"><div class="rating">★★★★★</div><p>“Simple checkout, quick delivery and genuinely useful everyday products. Highly recommended.”</p><div class="reviewer"><div class="reviewer-avatar">SP</div><div><strong>Sneha P.</strong><span>Verified buyer</span></div></div></article>
+    </div>
+</section>
+
+<section class="newsletter reveal">
+    <div><p class="eyebrow">ShopEasy inbox</p><h2>Good things, occasionally.</h2></div>
+    <form class="newsletter-form" id="newsletter-form"><input type="email" name="email" placeholder="Your email address" required><button type="submit">Subscribe</button></form>
+</section>
+{% endblock %}

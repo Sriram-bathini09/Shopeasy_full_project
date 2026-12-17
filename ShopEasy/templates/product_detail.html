@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} | ShopEasy{% endblock %}
+{% block content %}
+<section class="section product-detail reveal">
+    <div class="detail-image">
+        {% if product.image %}
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+        {% else %}
+        <div class="image-placeholder large">{{ product.name[0]|upper }}</div>
+        {% endif %}
+    </div>
+    <div class="detail-copy">
+        <p class="category">{{ product.category }}</p>
+        <h1>{{ product.name }}</h1>
+        <strong class="detail-price">₹{{ "%.2f"|format(product.price) }}</strong>
+        <p class="muted">{{ product.description or "A useful everyday product selected by ShopEasy." }}</p>
+        <div class="actions">
+            <button class="btn add-cart" data-id="{{ product.id }}" data-name="{{ product.name }}" data-price="{{ product.price }}">Add to cart</button>
+            <button type="button" class="btn secondary wishlist-detail" data-id="{{ product.id }}">♡ Wishlist</button>
+        </div>
+    </div>
+</section>
+{% if related %}
+<section class="section">
+    <div class="section-heading"><h2>Related products</h2></div>
+    <div class="product-grid">
+    {% for item in related %}
+    <article class="product-card">
+        <div class="product-image">{% if item.image %}<img src="{{ item.image }}" alt="{{ item.name }}">{% else %}<div class="image-placeholder">{{ item.name[0]|upper }}</div>{% endif %}</div>
+        <p class="category">{{ item.category }}</p>
+        <h3><a href="{{ url_for('product_detail', product_id=item.id) }}">{{ item.name }}</a></h3>
+        <strong>₹{{ "%.2f"|format(item.price) }}</strong>
+    </article>
+    {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}
