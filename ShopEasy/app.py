@@ -524,6 +524,11 @@ def edit_product(product_id):
         category = request.form.get("category", "").strip()
         description = request.form.get("description", "").strip()
         image = request.form.get("image", "").strip()
+        original_price_raw = request.form.get("original_price", "").strip()
+        try:
+            original_price = float(original_price_raw) if original_price_raw else None
+        except ValueError:
+            original_price = None
         try:
             price = float(request.form.get("price", ""))
             if not name or price < 0:
