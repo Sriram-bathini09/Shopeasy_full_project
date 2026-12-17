@@ -121,12 +121,17 @@ def init_db():
         conn.execute("UPDATE products SET original_price = CASE WHEN original_price IS NULL THEN price * 1.25 ELSE original_price END")
         conn.execute("UPDATE products SET rating = COALESCE(rating, 4.8)")
 
-    admin = conn.execute("SELECT id FROM admins WHERE username = ?", ("admin",)).fetchone()
-    if admin is None:
-        conn.execute(
-            "INSERT INTO admins (username, password) VALUES (?, ?)",
-            ("admin", generate_password_hash("Admin@123"))
-        )
+    admin_username = os.environ.get("SHOPEASY_ADMIN_USERNAME")
+    admin_password = os.environ.get("SHOPEASY_ADMIN_PASSWORD")
+    if admin_username and admin_password:
+        admin = conn.execute(
+            "SELECT id FROM admins WHERE username = ?", (admin_username,)
+        ).fetchone()
+        if admin is None:
+            conn.execute(
+                "INSERT INTO admins (username, password) VALUES (?, ?)",
+                (admin_username, generate_password_hash(admin_password))
+            )
     conn.commit()
     conn.close()
 
@@ -480,14 +485,9 @@ def manage_products():
         category = request.form.get("category", "").strip()
         description = request.form.get("description", "").strip()
         image = request.form.get("image", "").strip()
-        original_price = request.form.get("original_price", "").strip()
+        original_price_raw = request.form.get("original_price", "").strip()
         try:
-            original_price = float(original_price) if original_price else None
-        except ValueError:
-            original_price = None
-        original_price = request.form.get("original_price", "").strip()
-        try:
-            original_price = float(original_price) if original_price else None
+            original_price = float(original_price_raw) if original_price_raw else None
         except ValueError:
             original_price = None
         try:
