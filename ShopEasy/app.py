@@ -9,11 +9,15 @@ from datetime import datetime
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SHOPEASY_SECRET_KEY", "development-only-change-me")
-DATABASE = os.path.join(app.root_path, "database.db")
+secret_key = os.environ.get("SHOPEASY_SECRET_KEY")
+if not secret_key and os.environ.get("RENDER"):
+    raise RuntimeError("Set SHOPEASY_SECRET_KEY in the production environment.")
+app.secret_key = secret_key or "local-development-key-change-before-deploy"
+DATABASE = os.environ.get("SHOPEASY_DATABASE", os.path.join(app.root_path, "database.db"))
 
 
 def get_db():
+    os.makedirs(os.path.dirname(os.path.abspath(DATABASE)), exist_ok=True)
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
     return conn
@@ -604,6 +608,8 @@ def update_order_status(order_id):
     return redirect(url_for("manage_orders"))
 
 
+# Initialize schema for both local execution and production WSGI servers.
+init_db()
+
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
