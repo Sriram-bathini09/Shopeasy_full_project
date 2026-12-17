@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: shopeasy-store
+    runtime: python
+    rootDir: ShopEasy
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --threads 4 --timeout 120
+    healthCheckPath: /
+    disk:
+      name: shopeasy-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SHOPEASY_SECRET_KEY
+        generateValue: true
+      - key: SHOPEASY_DATABASE
+        value: /var/data/database.db
+      - key: SHOPEASY_ADMIN_USERNAME
+        value: admin
+      - key: SHOPEASY_ADMIN_PASSWORD
+        sync: false
